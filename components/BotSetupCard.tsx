@@ -126,10 +126,23 @@ export default function BotSetupCard() {
       </div>
 
       <p className="mt-3 text-sm text-muted-foreground">{statusText}</p>
+      {state.bot?.status === "active" && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          If uploads stop working, open your bot and send <code className="rounded bg-muted px-1 py-0.5">/start</code> again.
+        </p>
+      )}
       {state.bot?.status === "pending_creation" && createUrl && (
         <p className="mt-2 text-sm">
           <a className="font-medium underline underline-offset-4" href={createUrl} target="_blank" rel="noreferrer">Continue bot creation in Telegram</a>
         </p>
+      )}
+      {state.bot?.username && (
+        <details className="mt-2 text-sm">
+          <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">Need help?</summary>
+          <p className="mt-2 text-muted-foreground">
+            Open the bot above in Telegram, send <code className="rounded bg-muted px-1 py-0.5">/start</code>, then refresh this page. If it still doesn’t work, contact StoreIt support.
+          </p>
+        </details>
       )}
       {busy && <p className="mt-2 text-xs text-muted-foreground">Preparing your bot setup…</p>}
       {visibleError && <p role="alert" className="mt-2 text-sm text-destructive">{visibleError}</p>}
